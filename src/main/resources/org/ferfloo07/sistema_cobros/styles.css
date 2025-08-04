@@ -1,0 +1,114 @@
+.root {
+    -fx-background-color: #f5f5f5;
+}
+
+.barra-titulo {
+    -fx-background-color: #2c3e50;
+    -fx-padding: 15;
+}
+
+.titulo-principal {
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo {
+    -fx-text-fill: #ecf0f1;
+    -fx-font-size: 14px;
+}
+
+.grid-principal {
+    -fx-background-color: white;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);
+}
+
+.label-destacado {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.resumen-financiero {
+    -fx-padding: 15;
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.subtitulo-seccion {
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-text-fill: #2c3e50;
+}
+
+.monto-ingresos {
+    -fx-text-fill: #27ae60;
+    -fx-font-weight: bold;
+}
+
+.monto-egresos {
+    -fx-text-fill: #e74c3c;
+    -fx-font-weight: bold;
+}
+
+.monto-balance {
+    -fx-text-fill: #e67e22;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+}
+
+.acciones-rapidas {
+    -fx-background-color: #ecf0f1;
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1 0 0 0;
+}
+
+.boton-accion {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-padding: 8 15;
+    -fx-background-radius: 5;
+}
+
+.boton-central{
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #bdc3c7;
+    -fx-border-color: #bdc3c7;
+    -fx-pref-width: 170;
+}
+
+.boton-accion:hover {
+    -fx-background-color: #2980b9;
+}
+
+/* Barra de navegación */
+.barra-navegacion {
+    -fx-background-color: #f4f4f4;
+    -fx-border-color: #ddd;
+    -fx-border-width: 0 0 1 0;
+}
+
+.boton-navegacion {
+    -fx-padding: 8 15;
+    -fx-background-radius: 5;
+    -fx-background-color: #e0e0e0;
+    -fx-text-fill: #333;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.boton-navegacion:hover {
+    -fx-background-color: #d0d0d0;
+}
+
+.boton-navegacion:selected {
+    -fx-background-color: #4a90e2;
+    -fx-text-fill: white;
+}
+
+.boton-navegacion:pressed {
+    -fx-background-color: #3a7bc8;
+}

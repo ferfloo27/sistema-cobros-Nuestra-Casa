@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.collections.FXCollections?>
+
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import java.lang.String?>
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.ferfloo07.sistema_cobros.EstudiantesController"
+            stylesheets="@styles.css"
+            prefHeight="600.0" prefWidth="800.0">
+
+    <VBox spacing="15" AnchorPane.topAnchor="20" AnchorPane.rightAnchor="20" AnchorPane.bottomAnchor="20" AnchorPane.leftAnchor="20">
+        <!-- Título y subtítulo -->
+        <VBox spacing="5">
+            <Label text="Gestión de Estudiantes" styleClass="titulo-seccion"/>
+            <Label text="Control de mensualidades y pagos" styleClass="subtitulo-seccion"/>
+        </VBox>
+
+        <!-- Barra de búsqueda y acciones -->
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <TextField promptText="Buscar estudiante..." styleClass="busqueda-textfield"/>
+            <Button text="Nuevo Estudiante" styleClass="boton-accion"/>
+            <ComboBox promptText="Filtrar por estado" styleClass="filtro-combobox">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Todos"/>
+                        <String fx:value="Pagado"/>
+                        <String fx:value="Pendiente"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+        </HBox>
+
+        <!-- Tabla de estudiantes -->
+        <TableView fx:id="tablaEstudiantes" styleClass="tabla-estudiantes">
+            <columns>
+                <TableColumn text="Nombre" prefWidth="150">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="nombre"/>
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Grado" prefWidth="120">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="grado"/>
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Mensualidad" prefWidth="100">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="mensualidad"/>
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="100">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="estado"/>
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Fecha de Pago" prefWidth="120">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="fechaPago"/>
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colAcciones" text="Acciones" prefWidth="80">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="dummy"/>
+                    </cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </VBox>
+</AnchorPane>

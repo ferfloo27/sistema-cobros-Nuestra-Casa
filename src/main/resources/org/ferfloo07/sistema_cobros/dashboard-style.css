@@ -1,0 +1,71 @@
+/* Estilos generales del dashboard */
+.dashboard-pane {
+    -fx-background-color: #ffffff;
+    -fx-padding: 20;
+}
+
+.dashboard-card {
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 8;
+    -fx-padding: 15;
+    -fx-border-radius: 8;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+}
+
+/* Estilos de texto */
+.dashboard-subtitle {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #555;
+}
+
+.dashboard-description {
+    -fx-font-size: 12px;
+    -fx-text-fill: #777;
+}
+
+.dashboard-amount {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.income {
+    -fx-text-fill: #2e7d32; /* Verde para ingresos */
+}
+
+.expense {
+    -fx-text-fill: #c62828; /* Rojo para egresos */
+}
+
+.pending {
+    -fx-text-fill: #f9a825; /* Amarillo/naranja para pendientes */
+}
+
+.balance-negative {
+    -fx-text-fill: #c62828; /* Rojo para balance negativo */
+}
+
+.bold-text {
+    -fx-font-weight: bold;
+}
+
+/* Estilos para el resumen financiero */
+.financial-summary {
+    -fx-padding: 10 0 0 0;
+}
+
+/* Estilos para las acciones rápidas */
+.action-checkbox {
+    -fx-font-size: 13px;
+}
+
+.action-checkbox:selected .box {
+    -fx-background-color: #4caf50;
+}
+
+.action-checkbox .box {
+    -fx-background-color: white;
+    -fx-border-color: #bdbdbd;
+    -fx-border-radius: 3;
+}

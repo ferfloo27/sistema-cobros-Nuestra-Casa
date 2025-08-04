@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.ferfloo07.sistema_cobros.ReportesController"
+            stylesheets="@styles.css"
+            prefHeight="600.0" prefWidth="800.0">
+
+    <VBox spacing="20" AnchorPane.topAnchor="20" AnchorPane.rightAnchor="20" AnchorPane.bottomAnchor="20" AnchorPane.leftAnchor="20">
+        <!-- Título y subtítulo -->
+        <VBox spacing="5">
+            <Label text="Reportes de Ingresos" styleClass="titulo-seccion"/>
+            <Label text="Mensualidades y cobros" styleClass="subtitulo-seccion"/>
+        </VBox>
+
+        <!-- Reportes de Ingresos -->
+        <VBox spacing="10" styleClass="reporte-container">
+            <CheckBox fx:id="reporteMensualCobros" text="Reporte Mensual de Cobros" styleClass="reporte-checkbox"/>
+            <CheckBox fx:id="estudiantesMorosos" text="Estudiantes Morosos" selected="true" styleClass="reporte-checkbox"/>
+            <CheckBox fx:id="historialPagos" text="Historial de Pagos" styleClass="reporte-checkbox"/>
+        </VBox>
+
+        <!-- Separador -->
+        <Separator/>
+
+        <!-- Título y subtítulo -->
+        <VBox spacing="5">
+            <Label text="Reportes de Egresos" styleClass="titulo-seccion"/>
+            <Label text="Salarios y gastos" styleClass="subtitulo-seccion"/>
+        </VBox>
+
+        <!-- Reportes de Egresos -->
+        <VBox spacing="10" styleClass="reporte-container">
+            <CheckBox fx:id="nominaMensual" text="Nómina Mensual" selected="true" styleClass="reporte-checkbox"/>
+            <CheckBox fx:id="gastosOperativos" text="Gastos Operativos" selected="true" styleClass="reporte-checkbox"/>
+            <CheckBox fx:id="balanceFinanciero" text="Balance Financiero" selected="true" styleClass="reporte-checkbox"/>
+        </VBox>
+
+        <!-- Botones de acción -->
+        <HBox spacing="15" alignment="CENTER_RIGHT">
+            <Button fx:id="btnGenerarReportes" text="Generar Reportes Seleccionados" styleClass="boton-primario"/>
+            <Button fx:id="btnExportarPDF" text="Exportar a PDF" styleClass="boton-secundario"/>
+        </HBox>
+    </VBox>
+</AnchorPane>

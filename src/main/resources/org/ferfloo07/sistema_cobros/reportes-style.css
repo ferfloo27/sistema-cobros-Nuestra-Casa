@@ -1,0 +1,59 @@
+/* Estilos para la vista de reportes */
+.titulo-seccion {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333;
+}
+
+.subtitulo-seccion {
+    -fx-font-size: 14px;
+    -fx-text-fill: #666;
+}
+
+.reporte-container {
+    -fx-padding: 10 20;
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+}
+
+.reporte-checkbox {
+    -fx-font-size: 14px;
+    -fx-text-fill: #444;
+}
+
+.reporte-checkbox:selected .box {
+    -fx-background-color: #4a90e2;
+}
+
+.reporte-checkbox .box {
+    -fx-background-color: white;
+    -fx-border-color: #bdbdbd;
+    -fx-border-radius: 3;
+}
+
+.boton-primario {
+    -fx-background-color: #4a90e2;
+    -fx-text-fill: white;
+    -fx-padding: 8 15;
+    -fx-background-radius: 5;
+}
+
+.boton-primario:hover {
+    -fx-background-color: #3a7bc8;
+}
+
+.boton-secundario {
+    -fx-background-color: #f0f0f0;
+    -fx-text-fill: #333;
+    -fx-padding: 8 15;
+    -fx-background-radius: 5;
+    -fx-border-color: #bdbdbd;
+    -fx-border-width: 1;
+}
+
+.boton-secundario:hover {
+    -fx-background-color: #e0e0e0;
+}
