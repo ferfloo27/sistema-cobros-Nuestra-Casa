@@ -1,27 +1,65 @@
 package org.ferfloo07.sistema_cobros;
 
-public class Estudiante {
-    private String nombre;
-    private String grado;
-    private String mensualidad;
-    private String estado;
-    private String fechaPago;
-    private String dummy; // Para la columna de acciones
+import javafx.beans.property.*;
+import java.sql.Date;
+import java.time.LocalDate;
 
-    public Estudiante(String nombre, String grado, String mensualidad, String estado, String fechaPago) {
-        this.nombre = nombre;
-        this.grado = grado;
-        this.mensualidad = mensualidad;
-        this.estado = estado;
-        this.fechaPago = fechaPago;
-        this.dummy = ""; // Valor dummy para la columna de acciones
+public class Estudiante {
+    private final IntegerProperty id;
+    private final StringProperty nombre;
+    private final StringProperty apellido;
+    private final StringProperty nombreTutor;
+    private final StringProperty telefonoTutor;
+    private final ObjectProperty<LocalDate> fechaRegistro;
+    private final BooleanProperty activo;
+
+    public Estudiante(int id, String nombre, String apellido, String nombreTutor,
+                      String telefonoTutor, LocalDate fechaRegistro, boolean activo) {
+        this.id = new SimpleIntegerProperty(id);
+        this.nombre = new SimpleStringProperty(nombre);
+        this.apellido = new SimpleStringProperty(apellido);
+        this.nombreTutor = new SimpleStringProperty(nombreTutor);
+        this.telefonoTutor = new SimpleStringProperty(telefonoTutor);
+        this.fechaRegistro = new SimpleObjectProperty<>(fechaRegistro);
+        this.activo = new SimpleBooleanProperty(activo);
     }
 
-    // Getters (los setters no son necesarios para este ejemplo)
-    public String getNombre() { return nombre; }
-    public String getGrado() { return grado; }
-    public String getMensualidad() { return mensualidad; }
-    public String getEstado() { return estado; }
-    public String getFechaPago() { return fechaPago; }
-    public String getDummy() { return dummy; }
+    // Getters
+    public int getId() { return id.get(); }
+    public String getNombre() { return nombre.get(); }
+    public String getApellido() { return apellido.get(); }
+    public String getNombreTutor() { return nombreTutor.get(); }
+    public String getTelefonoTutor() { return telefonoTutor.get(); }
+    public LocalDate getFechaRegistro() { return fechaRegistro.get(); }
+    public boolean isActivo() { return activo.get(); }
+
+    // Property getters (para JavaFX)
+    public IntegerProperty idProperty() { return id; }
+    public StringProperty nombreProperty() { return nombre; }
+    public StringProperty apellidoProperty() { return apellido; }
+    public StringProperty nombreTutorProperty() { return nombreTutor; }
+    public StringProperty telefonoTutorProperty() { return telefonoTutor; }
+    public ObjectProperty<LocalDate> fechaRegistroProperty() { return fechaRegistro; }
+    public BooleanProperty activoProperty() { return activo; }
+
+    // Método para obtener el estado como String
+    public String getEstado() {
+        return isActivo() ? "Activo" : "Inactivo";
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre.set(nombre);
+    }
+
+    public void setApellido(String apellido) {
+        this.apellido.set(apellido);
+    }
+
+    public void setNombreTutor(String nombreTutor) {
+        this.nombreTutor.set(nombreTutor);
+    }
+
+    public void setTelefonoTutor(String telefonoTutor) {
+        this.telefonoTutor.set(telefonoTutor);
+    }
 }

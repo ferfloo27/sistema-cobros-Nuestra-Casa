@@ -19,6 +19,12 @@ public class MainApplication extends Application {
         stage.show();
     }
 
+    @Override
+    public void stop() {
+        // Esto cerrará la conexión cuando se cierre la aplicación
+        DatabaseConnection.closeConnection();
+    }
+
     public static void main(String[] args) {
         launch();
     }

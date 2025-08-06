@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.ferfloo07.sistema_cobros.EditarEstudianteController"
+      spacing="10" >
+<padding>
+    <Insets top="10" right="10" bottom="10" left="10"/>
+</padding>
+    <Label text="Editar Estudiante" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="Nombre:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfNombre" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Grado:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfGrado" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Mensualidad:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfMensualidad" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#cancelar"/>
+        <Button text="Guardar" onAction="#guardarCambios" defaultButton="true"/>
+    </HBox>
+</VBox>

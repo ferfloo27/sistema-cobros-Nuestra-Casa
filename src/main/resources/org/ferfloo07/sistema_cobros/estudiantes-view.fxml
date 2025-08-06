@@ -24,7 +24,7 @@
         <!-- Barra de búsqueda y acciones -->
         <HBox spacing="15" alignment="CENTER_LEFT">
             <TextField promptText="Buscar estudiante..." styleClass="busqueda-textfield"/>
-            <Button text="Nuevo Estudiante" styleClass="boton-accion"/>
+            <Button fx:id="btnNuevoEst" text="Nuevo Estudiante" onAction="#agregarNuevoEstudiante" styleClass="boton-accion"/>
             <ComboBox promptText="Filtrar por estado" styleClass="filtro-combobox">
                 <items>
                     <FXCollections fx:factory="observableArrayList">
@@ -39,19 +39,24 @@
         <!-- Tabla de estudiantes -->
         <TableView fx:id="tablaEstudiantes" styleClass="tabla-estudiantes">
             <columns>
-                <TableColumn text="Nombre" prefWidth="150">
+                <TableColumn fx:id="colNombre" text="Nombre" prefWidth="150">
                     <cellValueFactory>
                         <PropertyValueFactory property="nombre"/>
                     </cellValueFactory>
                 </TableColumn>
-                <TableColumn text="Grado" prefWidth="120">
+                <TableColumn fx:id="colApellido" text="Apellido" prefWidth="120">
                     <cellValueFactory>
-                        <PropertyValueFactory property="grado"/>
+                        <PropertyValueFactory property="apellido"/>
                     </cellValueFactory>
                 </TableColumn>
-                <TableColumn text="Mensualidad" prefWidth="100">
+                <TableColumn fx:id="colTutor" text="Tutor" prefWidth="100">
                     <cellValueFactory>
-                        <PropertyValueFactory property="mensualidad"/>
+                        <PropertyValueFactory property="nombreTutor"/>
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Tutor_telefono" prefWidth="100">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="telefonoTutor"/>
                     </cellValueFactory>
                 </TableColumn>
                 <TableColumn fx:id="colEstado" text="Estado" prefWidth="100">
@@ -59,14 +64,14 @@
                         <PropertyValueFactory property="estado"/>
                     </cellValueFactory>
                 </TableColumn>
-                <TableColumn text="Fecha de Pago" prefWidth="120">
+                <TableColumn text="Fecha de Registro" prefWidth="120">
                     <cellValueFactory>
-                        <PropertyValueFactory property="fechaPago"/>
+                        <PropertyValueFactory property="fechaRegistro"/>
                     </cellValueFactory>
                 </TableColumn>
                 <TableColumn fx:id="colAcciones" text="Acciones" prefWidth="80">
                     <cellValueFactory>
-                        <PropertyValueFactory property="dummy"/>
+                        <PropertyValueFactory />
                     </cellValueFactory>
                 </TableColumn>
             </columns>

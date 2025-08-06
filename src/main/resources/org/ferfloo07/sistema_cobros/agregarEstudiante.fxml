@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.ferfloo07.sistema_cobros.AgregarEstudianteController"
+            fitToWidth="true" style="-fx-background: #f5f5f5;">
+
+    <VBox fx:id="mainContainer" spacing="15" style="-fx-background-color: #f5f5f5; -fx-padding: 20;">
+        <!-- Encabezado -->
+        <Label text="Registrar Nuevo Estudiante"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <Label text="Complete la información del nuevo estudiante"
+               style="-fx-text-fill: #7f8c8d; -fx-font-size: 14px;"/>
+
+        <!-- Datos del Estudiante -->
+        <VBox style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;">
+            <Label text="Datos del Estudiante" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+            <Label text="Información personal del estudiante" style="-fx-text-fill: #7f8c8d; -fx-font-size: 14px;"/>
+
+            <GridPane hgap="10" vgap="10" style="-fx-padding: 10 0 0 0;">
+                <Label text="Nombre del Estudiante *" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombre" promptText="Ej: María" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Apellido *" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtApellido" promptText="Ej: García" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+
+        <!-- Datos del Tutor/Responsable -->
+        <VBox style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;">
+            <Label text="Datos del Tutor/Responsable" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+            <Label text="Información del tutor o responsable del estudiante" style="-fx-text-fill: #7f8c8d; -fx-font-size: 14px;"/>
+
+            <GridPane hgap="10" vgap="10" style="-fx-padding: 10 0 0 0;">
+                <Label text="Nombre del Tutor *" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTutor" promptText="Ej: Carmen García" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Teléfono del Tutor" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTelefonoTutor" promptText="Ej: 555-0123" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Campo opcional" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+
+        <!-- Configuración -->
+        <VBox style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;">
+            <Label text="Configuración" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+            <Label text="Configuración adicional del estudiante" style="-fx-text-fill: #7f8c8d; -fx-font-size: 14px;"/>
+
+            <GridPane hgap="10" vgap="10" style="-fx-padding: 10 0 0 0;">
+                <Label text="Fecha de Registro *" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dpFechaRegistro" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Estado del Estudiante" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <VBox GridPane.rowIndex="1" GridPane.columnIndex="1">
+                    <CheckBox fx:id="cbActivo" text="Activo" selected="true"/>
+                    <Label text="Los estudiantes inactivos no aparecerán en los reportes de cobranza"
+                           style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <!-- Nota y botones -->
+        <VBox spacing="10" style="-fx-padding: 10 0 0 0;">
+            <Label text="Los campos marcados con * son obligatorios" style="-fx-text-fill: #e74c3c; -fx-font-size: 12px;"/>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="Cancelar" onAction="#cancelar"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20;"/>
+                <Button text="Registrar" onAction="#registrarEstudiante" defaultButton="true"
+                        style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20;"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

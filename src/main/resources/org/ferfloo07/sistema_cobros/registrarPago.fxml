@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.ferfloo07.sistema_cobros.RegistrarPagoController"
+            fitToWidth="true" style="-fx-background: #f5f5f5;">
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:id="mainContainer"
+      spacing="15" style="-fx-background-color: #f5f5f5; -fx-padding: 20;">
+
+    <!-- Encabezado -->
+    <Label fx:id="lblTituloNombre"
+           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    <Label text="Registrar pagos de mensualidades y consultar historial"
+           style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+
+    <!-- Información del Estudiante -->
+    <VBox style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;">
+        <Label text="Información del Estudiante" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+        <GridPane hgap="10" vgap="8" style="-fx-padding: 10 0 0 0;">
+
+            <Label text="Nombre:" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Label fx:id="lblNombreEstudiante" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Tutor:" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Label fx:id="lblTutor" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Teléfono:" style="-fx-font-weight: bold;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <Label fx:id="lblTelefono" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Fecha de registro:" style="-fx-font-weight: bold;" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <Label fx:id="lblFechaRegistro" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+            <Label text="Estado:" style="-fx-font-weight: bold;" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <Label fx:id="lblEstado" style="-fx-font-weight: bold;" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+
+
+
+    <!-- Registrar Nuevo Pago -->
+    <VBox style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;">
+        <Label text="Registrar Nuevo Pago" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+        <Label text="Seleccione los meses a pagar y complete la información"
+               style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+
+        <HBox spacing="20" style="-fx-padding: 15 0 0 0;">
+            <!-- Monto por Mensualidad -->
+            <VBox spacing="5">
+                <Label text="Monto por Mensualidad" style="-fx-font-weight: bold;"/>
+                <Label text="150.00" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+            </VBox>
+
+            <!-- Meses a Pagar -->
+            <VBox spacing="10">
+                <Label text="Meses a Pagar" style="-fx-font-weight: bold;"/>
+
+                <VBox spacing="8">
+                    <!-- Ejemplo de mes pendiente -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="chkEnero"/>
+                        <Label text="Enero "/>
+                        <Label fx:id="lblEstadoEnero" style="-fx-text-fill: #e74c3c;"/>
+                        <Label fx:id="lblMontoEnero" style="-fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="chkFebrero"/>
+                        <Label text="Febrero "/>
+                        <Label fx:id="lblEstadoFebrero" style="-fx-text-fill: #e74c3c;"/>
+                        <Label fx:id="lblMontoFebrero" style="-fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="chkMarzo"/>
+                        <Label text="Marzo "/>
+                        <Label fx:id="lblEstadoMarzo" style="-fx-text-fill: #e74c3c;"/>
+                        <Label fx:id="lblMontoMarzo" style="-fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="chkAbril"/>
+                        <Label text="Abril "/>
+                        <Label fx:id="lblEstadoAbril" style="-fx-text-fill: #e74c3c;"/>
+                        <Label fx:id="lblMontoAbril" style="-fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="chkMayo"/>
+                        <Label text="Mayo "/>
+                        <Label fx:id="lblEstadoMayo" style="-fx-text-fill: #e74c3c;"/>
+                        <Label fx:id="lblMontoMayo" style="-fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="chkJunio"/>
+                        <Label text="Junio "/>
+                        <Label fx:id="lblEstadoJunio" style="-fx-text-fill: #e74c3c;"/>
+                        <Label fx:id="lblMontoJunio" style="-fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="chkJulio"/>
+                        <Label text="Julio "/>
+                        <Label fx:id="lblEstadoJulio" style="-fx-text-fill: #e74c3c;"/>
+                        <Label fx:id="lblMontoJulio" style="-fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="chkAgosto"/>
+                        <Label text="Agosto "/>
+                        <Label fx:id="lblEstadoAgosto" style="-fx-text-fill: #e74c3c;"/>
+                        <Label fx:id="lblMontoAgosto" style="-fx-font-weight: bold;"/>
+                    </HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="chkSeptiembre"/>
+                        <Label text="Septiembre "/>
+                        <Label fx:id="lblEstadoSeptiembre" style="-fx-text-fill: #e74c3c;"/>
+                        <Label fx:id="lblMontoSeptiembre" style="-fx-font-weight: bold;"/>
+                    </HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="chkOctubre"/>
+                        <Label text="Octubre "/>
+                        <Label fx:id="lblEstadoOctubre" style="-fx-text-fill: #e74c3c;"/>
+                        <Label fx:id="lblMontoOctubre" style="-fx-font-weight: bold;"/>
+                    </HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="chkNoviembre"/>
+                        <Label text="Noviembre "/>
+                        <Label fx:id="lblEstadoNoviembre" style="-fx-text-fill: #e74c3c;"/>
+                        <Label fx:id="lblMontoNoviembre" style="-fx-font-weight: bold;"/>
+                    </HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="chkDiciembre"/>
+                        <Label text="Diciembre "/>
+                        <Label fx:id="lblEstadoDiciembre" style="-fx-text-fill: #e74c3c;"/>
+                        <Label fx:id="lblMontoDiciembre" style="-fx-font-weight: bold;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- Método de Pago -->
+            <VBox spacing="5">
+                <Label text="Método de Pago" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="cbMetodoPago" style="-fx-pref-width: 150;">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Efectivo"/>
+                            <String fx:value="Transferencia"/>
+
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+                <Label text="Total a Pagar" style="-fx-font-weight: bold; -fx-padding: 15 0 0 0;"/>
+                <Label fx:id="lblTotalPagar" text="0.00"
+                       style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+            </VBox>
+        </HBox>
+
+        <!-- Botones -->
+        <HBox spacing="10" alignment="CENTER_RIGHT" style="-fx-padding: 20 0 0 0;">
+            <Button text="Cancelar" onAction="#cancelar"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20;"/>
+            <Button text="Registrar Pago" onAction="#registrarPago" defaultButton="true"
+                    style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20;"/>
+        </HBox>
+    </VBox>
+
+    <!-- Historial de Pagos -->
+    <VBox style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;">
+        <Label text="Historial de Pagos" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+
+        <TableView fx:id="tblHistorialPagos" style="-fx-padding: 10 0 0 0;">
+            <columns>
+                <TableColumn fx:id="colMesAnio" text="Mes/Año" />
+                <TableColumn fx:id="colMonto" text="Monto" />
+                <TableColumn fx:id="colFechaPago" text="Fecha Pago" />
+                <TableColumn fx:id="colMetodo" text="Método" />
+                <TableColumn fx:id="colEstado" text="Estado" />
+                <TableColumn fx:id="colRecibo" text="Recibo" />
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
+</ScrollPane>

@@ -1,62 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.text.Font?>
 <?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.layout.AnchorPane?>
-
 <?import javafx.scene.layout.ColumnConstraints?>
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="org.ferfloo07.sistema_cobros.DashboardController"
-            prefHeight="400.0" prefWidth="600.0"
-            stylesheets="@dashboard-style.css"
-            styleClass="dashboard-pane">
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 
-    <VBox spacing="15" AnchorPane.topAnchor="20" AnchorPane.rightAnchor="20" AnchorPane.bottomAnchor="20" AnchorPane.leftAnchor="20">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="dashboard-pane" stylesheets="@dashboard-style.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.ferfloo07.sistema_cobros.DashboardController">
+
+    <VBox spacing="15" AnchorPane.bottomAnchor="20" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20" AnchorPane.topAnchor="20">
         <!-- Primera fila: Ingresos y Egresos -->
-        <HBox spacing="30" alignment="CENTER_LEFT">
+        <HBox alignment="CENTER_LEFT" spacing="30">
             <!-- Ingresos del Mes -->
             <VBox spacing="5" styleClass="dashboard-card">
-                <Label text="Ingresos del Mes" styleClass="dashboard-subtitle"/>
-                <Label text="350" styleClass="dashboard-amount income"/>
-                <Label text="Mensualidades cobradas" styleClass="dashboard-description"/>
+                <Label styleClass="dashboard-subtitle" text="Ingresos del Mes" />
+                <Label styleClass="dashboard-amount income" text="350" />
+                <Label styleClass="dashboard-description" text="Mensualidades cobradas" />
             </VBox>
 
-            <Separator orientation="VERTICAL" prefHeight="60"/>
+            <Separator orientation="VERTICAL" prefHeight="60" />
 
             <!-- Egresos del Mes -->
             <VBox spacing="5" styleClass="dashboard-card">
-                <Label text="Egresos del Mes" styleClass="dashboard-subtitle"/>
-                <Label text="5700" styleClass="dashboard-amount expense"/>
-                <Label text="Salarios pagados" styleClass="dashboard-description"/>
+                <Label styleClass="dashboard-subtitle" text="Egresos del Mes" />
+                <Label styleClass="dashboard-amount expense" text="5700" />
+                <Label styleClass="dashboard-description" text="Salarios pagados" />
             </VBox>
 
-            <Separator orientation="VERTICAL" prefHeight="60"/>
+            <Separator orientation="VERTICAL" prefHeight="60" />
 
             <!-- Pendientes de Cobro -->
             <VBox spacing="5" styleClass="dashboard-card">
-                <Label text="Pendientes de Cobro" styleClass="dashboard-subtitle"/>
-                <Label text="2" styleClass="dashboard-amount pending"/>
-                <Label text="Estudiantes" styleClass="dashboard-description"/>
+                <Label styleClass="dashboard-subtitle" text="Pendientes de Cobro" />
+                <Label styleClass="dashboard-amount pending" text="2" />
+                <Label styleClass="dashboard-description" text="Estudiantes" />
             </VBox>
 
-            <Separator orientation="VERTICAL" prefHeight="60"/>
+            <Separator orientation="VERTICAL" prefHeight="60" />
 
             <!-- Pendientes de Pago -->
             <VBox spacing="5" styleClass="dashboard-card">
-                <Label text="Pendientes de Pago" styleClass="dashboard-subtitle"/>
-                <Label text="1" styleClass="dashboard-amount pending"/>
-                <Label text="Personal" styleClass="dashboard-description"/>
+                <Label styleClass="dashboard-subtitle" text="Pendientes de Pago" />
+                <Label styleClass="dashboard-amount pending" text="1" />
+                <Label styleClass="dashboard-description" text="Personal" />
             </VBox>
         </HBox>
 
-        <Separator/>
+        <Separator />
 
         <!-- Segunda fila: Resumen Financiero -->
         <GridPane hgap="20" vgap="15">
@@ -67,38 +61,47 @@
 
             <!-- Resumen Financiero -->
             <VBox spacing="10" styleClass="dashboard-card">
-                <Label text="Resumen Financiero" styleClass="dashboard-subtitle"/>
-                <Label text="Balance del mes actual" styleClass="dashboard-description"/>
+                <Label styleClass="dashboard-subtitle" text="Resumen Financiero" />
+                <Label styleClass="dashboard-description" text="Balance del mes actual" />
 
-                <GridPane hgap="10" vgap="10" styleClass="financial-summary">
+                <GridPane hgap="10" styleClass="financial-summary" vgap="10">
                     <columnConstraints>
-                        <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES"/>
-                        <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES"/>
+                        <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" />
+                        <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" />
                     </columnConstraints>
 
-                    <Label text="Total Ingresos:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                    <Label text="350" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="income"/>
+                    <Label text="Total Ingresos:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <Label styleClass="income" text="350" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-                    <Label text="Total Egresos:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                    <Label text="5700" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="expense"/>
+                    <Label text="Total Egresos:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <Label styleClass="expense" text="5700" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-                    <Label text="Balance:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="bold-text"/>
-                    <Label text="-5350" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="balance-negative bold-text"/>
+                    <Label styleClass="bold-text" text="Balance:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <Label styleClass="balance-negative bold-text" text="-5350" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
                 </GridPane>
             </VBox>
 
             <!-- Acciones Rápidas -->
             <VBox spacing="10" styleClass="dashboard-card" GridPane.columnIndex="1">
-                <Label text="Acciones Rápidas" styleClass="dashboard-subtitle"/>
-                <Label text="Operaciones frecuentes" styleClass="dashboard-description"/>
+                <Label styleClass="dashboard-subtitle" text="Acciones Rápidas" />
+                <Label styleClass="dashboard-description" text="Operaciones frecuentes" />
 
                 <VBox spacing="8">
-                    <CheckBox text="Registrar Nuevo Estudiante" styleClass="action-checkbox"/>
-                    <CheckBox text="Registrar Pago de Mensualidad" styleClass="action-checkbox"/>
-                    <CheckBox text="Pagar Salario" selected="true" styleClass="action-checkbox"/>
-                    <CheckBox text="Generar Reporte" styleClass="action-checkbox"/>
+                    <CheckBox styleClass="action-checkbox" text="Registrar Nuevo Estudiante" />
+                    <CheckBox styleClass="action-checkbox" text="Registrar Pago de Mensualidad" />
+                    <CheckBox selected="true" styleClass="action-checkbox" text="Pagar Salario" />
+                    <CheckBox styleClass="action-checkbox" text="Generar Reporte" />
                 </VBox>
             </VBox>
+         <rowConstraints>
+            <RowConstraints />
+         </rowConstraints>
         </GridPane>
     </VBox>
+
 </AnchorPane>

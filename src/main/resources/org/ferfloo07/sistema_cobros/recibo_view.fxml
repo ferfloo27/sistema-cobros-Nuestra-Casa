@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.*?>
+
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.ferfloo07.sistema_cobros.ReciboController"
+      spacing="10" style="-fx-padding: 20; -fx-background-color: white;">
+
+    <!-- Encabezado -->
+    <Text style="-fx-font-size: 18px; -fx-font-weight: bold;" text="RECIBO DE PAGO"/>
+    <Text style="-fx-font-size: 14px;" text="Instituto Educativo San José"/>
+    <Text style="-fx-font-size: 12px;" text="Calle Principal #123 | Tel: (555) 123-4567"/>
+    <Separator/>
+
+    <!-- Información del recibo -->
+    <GridPane hgap="10" vgap="5">
+        <columnConstraints>
+            <ColumnConstraints hgrow="NEVER" minWidth="100"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Text text="Recibo No:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <Text fx:id="txtNumeroRecibo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Text text="Fecha:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <Text fx:id="txtFecha" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Text text="Hora:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <Text fx:id="txtHora" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <!-- Datos del estudiante -->
+    <Separator/>
+    <GridPane hgap="10" vgap="5">
+        <columnConstraints>
+            <ColumnConstraints hgrow="NEVER" minWidth="100"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Text text="Estudiante:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <Text fx:id="txtEstudiante" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Text text="Tutor:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <Text fx:id="txtTutor" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Text text="Teléfono:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <Text fx:id="txtTelefono" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Text text="Método de Pago:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <Text fx:id="txtMetodoPago" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <!-- Detalle del pago -->
+    <Separator/>
+    <Text style="-fx-font-weight: bold;" text="Detalle del Pago:"/>
+
+    <TableView fx:id="tblDetallePago" style="-fx-font-size: 12px;">
+        <columns>
+            <TableColumn text="Concepto" prefWidth="200">
+                <cellValueFactory><PropertyValueFactory property="concepto"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Año" prefWidth="80">
+                <cellValueFactory><PropertyValueFactory property="anio"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Monto" prefWidth="100">
+                <cellValueFactory><PropertyValueFactory property="monto"/></cellValueFactory>
+            </TableColumn>
+        </columns>
+    </TableView>
+
+    <!-- Total -->
+    <HBox alignment="BASELINE_RIGHT">
+        <Text style="-fx-font-weight: bold;" text="TOTAL PAGADO:"/>
+        <Text fx:id="txtTotal" style="-fx-font-weight: bold; -fx-padding: 0 0 0 10;" text="0.00"/>
+    </HBox>
+
+    <!-- Pie de página -->
+    <Separator/>
+    <Text style="-fx-font-style: italic;" text="¡Gracias por su pago puntual!"/>
+    <Text style="-fx-font-size: 10px;" text="Conserve este recibo como comprobante de pago"/>
+    <Text fx:id="txtInfoAdicional" style="-fx-font-size: 10px;"/>
+
+    <!-- Botones -->
+    <HBox spacing="10" alignment="CENTER" style="-fx-padding: 20 0 0 0;">
+        <Button fx:id="btnImprimir" text="Imprimir Recibo" onAction="#imprimirRecibo"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button fx:id="btnCerrar" text="Cerrar" onAction="#cerrarVentana"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+    </HBox>
+</VBox>

@@ -14,11 +14,34 @@ public class DatabaseConnection {
         initializeDatabase();
     }
 
-    public static Connection getConnection() {
-        if (connection == null) {
-            new DatabaseConnection();
+    public static synchronized Connection getConnection() throws SQLException {
+        if (connection == null || connection.isClosed()) {
+            try {
+                // Asegurar que el directorio existe
+                new java.io.File("data").mkdirs();
+
+                connection = DriverManager.getConnection(DB_URL);
+                // Configuración recomendada
+                connection.setAutoCommit(true);
+                logger.log(Level.INFO, "Conexión a BD establecida");
+            } catch (SQLException e) {
+                logger.log(Level.SEVERE, "Error al conectar a la BD", e);
+                throw e;
+            }
         }
         return connection;
+    }
+
+    // No cierres la conexión automáticamente
+    public static void closeConnection() {
+        try {
+            if (connection != null && !connection.isClosed()) {
+                connection.close();
+                logger.log(Level.INFO, "Conexión a BD cerrada");
+            }
+        } catch (SQLException e) {
+            logger.log(Level.SEVERE, "Error al cerrar conexión", e);
+        }
     }
 
     private void initializeDatabase() {
@@ -72,7 +95,7 @@ public class DatabaseConnection {
                              monto DECIMAL(10,2) NOT NULL,
                              mes TEXT NOT NULL CHECK(mes IN ('Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre')),
                              anio INTEGER NOT NULL,
-                             fecha_pago TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                             fecha_pago DATE DEFAULT CURRENT_DATE,
                              metodo_pago TEXT NOT NULL CHECK(metodo_pago IN ('Efectivo','Transferencia','Otro')),
                              numero_recibo TEXT UNIQUE,
                              observaciones TEXT,
